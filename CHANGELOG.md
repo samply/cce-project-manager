@@ -16,16 +16,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   (`START_LOCAL_APPROVAL_BUTTON_TEXT`)
 - Local development: the group `dev-central-committee` gives the central approval committee role
   (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` in `development/development.env`); needs a backend with the committee role
-- Local development: the UI names the committee "CCE Data Access Committee", as the action texts and emails do
+- Local development: the UI names the committee "CCE Central Initial Review Committee", as the action texts and emails do
   (`FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME`; needs a UI with the committee role)
 - Messages of the new action "Request changes" (`REQUEST_CHANGES_IN_APPROVAL` in `production/action-messages.json`);
   `BACK_TO_REVIEW` removed with the action it belonged to
 - Central approval committee on the servers: `CENTRAL_APPROVAL_COMMITTEE_GROUPS=/projects/cce/central-committee`
-  (Keycloak group, serveros) and `FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME="CCE Data Access Committee"`;
+  (Keycloak group, serveros) and `FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME="CCE Central Initial Review Committee"`;
   its own explanations in review (the CCE-Office reviews first) and in the central approval (evaluate: request changes
   or start the local approval). Needs a backend and UI with the committee role
   An archived data request has its own explanation for the committee (it can reopen it for its evaluation)
-- Emails to the CCE Data Access Committee: "request accepted" (`NEW_PROJECT_ACCEPTED`: awaits its evaluation, with the
+- Emails to the CCE Central Initial Review Committee: "request accepted" (`NEW_PROJECT_ACCEPTED`: awaits its evaluation, with the
   request details) and "back in review" (`PROJECT_BACK_TO_REVIEW`, also to the CCE-Office; one file for both roles, so
   that someone in both gets it once)
 - Hot reload for local development (`development/development.env`, `SPRING_DEVTOOLS_*`): changes in
@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   same environment); a server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT` (README
   "Bridgeheads"). Contacts are listed per site
 ### Changed
+- Committee renamed "CCE Central Initial Review Committee" (wiki 56, Maria Richert): UI variable, action messages,
+  emails
 - Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of
   "local approval" / "lokale Genehmigung", "first approval" / "Erstgenehmigung" instead of "review" / "Prüfung"
   (subject "Back in First Approval"); unchanged: the bridgehead admins' "local approval" for development

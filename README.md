@@ -152,7 +152,7 @@ defaults in `production/entrypoint.sh` map these groups to the roles:
 | Role | Keycloak group |
 |---|---|
 | Project manager admin (CCE-Office) | `/projects/cce/project-manager-admin` |
-| Central approval committee ("CCE Data Access Committee") | `/projects/cce/central-committee` |
+| Central approval committee ("CCE Central Initial Review Committee") | `/projects/cce/central-committee` |
 | Bridgehead admin | `/projects/cce/sites/<group>/bridgehead-admin` |
 | Bridgehead user (site researcher) | `/projects/cce/sites/<group>/researcher` |
 | Researcher | `/apps/cce-federated-explorer` |

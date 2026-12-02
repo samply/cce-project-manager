@@ -359,8 +359,8 @@
         "project-role": "PROJECT_MANAGER_ADMIN",
         "project-type": "EXPORT",
         "explanation": {
-          "en": "Please start the final stage after reviewing the query and receiving agreement from the CCE Data Access Committee, confirming that it is suitable to be executed across all bridgeheads related to the data request.",
-          "de": "Bitte starten Sie die finale Phase, nachdem Sie die Abfrage geprüft und die Zustimmung des CCE Data Access Committee erhalten haben, die bestätigt, dass sie für die Ausführung in allen Bridgeheads der Datenanfrage geeignet ist."
+          "en": "Please start the final stage after reviewing the query and receiving agreement from the CCE Central Initial Review Committee, confirming that it is suitable to be executed across all bridgeheads related to the data request.",
+          "de": "Bitte starten Sie die finale Phase, nachdem Sie die Abfrage geprüft und die Zustimmung des CCE Central Initial Review Committee erhalten haben, die bestätigt, dass sie für die Ausführung in allen Bridgeheads der Datenanfrage geeignet ist."
         },
         "success-message": {
           "en": "The final stage has been started successfully.",
@@ -412,8 +412,8 @@
         "project-state": "ARCHIVED",
         "organisation-role": "CENTRAL_APPROVAL_COMMITTEE",
         "explanation": {
-          "en": "This data request is archived. You can reopen it for the evaluation by the CCE Data Access Committee at any time: it then goes to central approval, and the applicant is informed.",
-          "de": "Diese Datenanfrage ist archiviert. Sie können sie jederzeit wieder zur Bewertung durch das CCE Data Access Committee öffnen: Sie geht dann in die zentrale Genehmigung, und die antragstellende Person wird informiert."
+          "en": "This data request is archived. You can reopen it for the evaluation by the CCE Central Initial Review Committee at any time: it then goes to central approval, and the applicant is informed.",
+          "de": "Diese Datenanfrage ist archiviert. Sie können sie jederzeit wieder zur Bewertung durch das CCE Central Initial Review Committee öffnen: Sie geht dann in die zentrale Genehmigung, und die antragstellende Person wird informiert."
         },
         "success-message": {
           "en": "The Data Request was accepted successfully.",
@@ -429,8 +429,8 @@
         "project-state": "ARCHIVED",
         "project-role": "PROJECT_MANAGER_ADMIN",
         "explanation": {
-          "en": "You can reopen this data request for evaluation by the CCE Data Access Committee at any time.",
-          "de": "Sie können diese Datenanfrage jederzeit wieder zur Bewertung durch das CCE Data Access Committee öffnen."
+          "en": "You can reopen this data request for evaluation by the CCE Central Initial Review Committee at any time.",
+          "de": "Sie können diese Datenanfrage jederzeit wieder zur Bewertung durch das CCE Central Initial Review Committee öffnen."
         },
         "success-message": {
           "en": "The Data Request was accepted successfully.",
@@ -484,8 +484,8 @@
       {
         "priority": 35,
         "explanation": {
-          "en": "You can start the development stage of the data request by clicking \u0027Start Development Stage.\u0027 This can be done after receiving agreement from the CCE Data Access Committee or at least local approval from the bridgehead admins for development.",
-          "de": "Sie können die Entwicklungsphase der Datenanfrage mit „Entwicklungsphase starten“ beginnen. Das ist möglich, sobald die Zustimmung des CCE Data Access Committee oder zumindest die lokale Freigabe der Bridgehead-Administratoren für die Entwicklung vorliegt."
+          "en": "You can start the development stage of the data request by clicking \u0027Start Development Stage.\u0027 This can be done after receiving agreement from the CCE Central Initial Review Committee or at least local approval from the bridgehead admins for development.",
+          "de": "Sie können die Entwicklungsphase der Datenanfrage mit „Entwicklungsphase starten“ beginnen. Das ist möglich, sobald die Zustimmung des CCE Central Initial Review Committee oder zumindest die lokale Freigabe der Bridgehead-Administratoren für die Entwicklung vorliegt."
         },
         "success-message": {
           "en": "The development stage has been started successfully.",
