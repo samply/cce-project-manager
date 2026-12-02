@@ -30,7 +30,7 @@
           "de": "Bitte vervollständigen Sie die Details der Datenanfrage und wechseln Sie anschließend zum Tab „Zusammenfassung“. Klicken Sie nach der Prüfung auf „Erstellen“. Wenn Sie nicht fortfahren möchten, können Sie die Datenanfrage mit „Verwerfen“ verwerfen."
         },
         "success-message": {
-          "en": "Your data request has been submitted successfully and is now ready for review.",
+          "en": "Your data request has been submitted successfully and is now ready for the first approval.",
           "de": "Ihre Datenanfrage wurde erfolgreich eingereicht und kann nun geprüft werden."
         },
         "error-message": {
@@ -207,16 +207,16 @@
         "project-state": "CENTRAL_APPROVAL",
         "organisation-role": "CENTRAL_APPROVAL_COMMITTEE",
         "explanation": {
-          "en": "Please evaluate this data request. If the applicant has to change something, request the changes: the data request goes back to review and the applicant gets your message. If you approve it, start the local approval: the local approval contacts of the sites receive the request form, and the applicant is informed.",
-          "de": "Bitte bewerten Sie diese Datenanfrage. Wenn die antragstellende Person etwas ändern muss, fordern Sie die Änderungen an: Die Datenanfrage geht zurück in die Prüfung, und die antragstellende Person erhält Ihre Nachricht. Wenn Sie sie genehmigen, starten Sie die lokale Genehmigung: Die Ansprechpersonen für die lokale Genehmigung der Standorte erhalten das Anfrageformular, und die antragstellende Person wird informiert."
+          "en": "Please evaluate this data request. If the applicant has to change something, request the changes: the data request goes back to the first approval, the applicant gets your message, and the data request has to pass the first approval again. If you approve it, click \"Central approval granted\": the site approval contacts of the sites receive the request form, and the applicant is informed.",
+          "de": "Bitte bewerten Sie diese Datenanfrage. Wenn die antragstellende Person etwas ändern muss, fordern Sie die Änderungen an: Die Datenanfrage geht zurück in die Erstgenehmigung, die antragstellende Person erhält Ihre Nachricht, und die Datenanfrage muss die Erstgenehmigung erneut durchlaufen. Wenn Sie sie genehmigen, klicken Sie auf „Central approval granted“: Die Ansprechpersonen für die Standortgenehmigung der Standorte erhalten das Anfrageformular, und die antragstellende Person wird informiert."
         },
         "success-message": {
-          "en": "The local approval has been started successfully.",
-          "de": "Die lokale Genehmigung wurde erfolgreich gestartet."
+          "en": "The site approval has been started successfully.",
+          "de": "Die Standortgenehmigung wurde erfolgreich gestartet."
         },
         "error-message": {
-          "en": "We couldn't start the local approval. Please try again.",
-          "de": "Die lokale Genehmigung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+          "en": "We couldn't start the site approval. Please try again.",
+          "de": "Die Standortgenehmigung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
         }
       },
       {
@@ -224,16 +224,16 @@
         "project-state": "CENTRAL_APPROVAL",
         "project-role": "PROJECT_MANAGER_ADMIN",
         "explanation": {
-          "en": "Start the local approval once the request has received the central approval. The local approval contacts of the sites receive the request form, and the applicant is informed.",
-          "de": "Starten Sie die lokale Genehmigung, sobald die Anfrage die zentrale Genehmigung erhalten hat. Die Ansprechpersonen für die lokale Genehmigung der Standorte erhalten das Anfrageformular, und die antragstellende Person wird informiert."
+          "en": "Click \"Central approval granted\" once the request has received the central approval: the site approval contacts of the sites receive the request form, and the applicant is informed. If the applicant has to change something, request the changes: the request goes back to the first approval and has to pass it again.",
+          "de": "Klicken Sie auf „Central approval granted“, sobald die Anfrage die zentrale Genehmigung erhalten hat: Die Ansprechpersonen für die Standortgenehmigung der Standorte erhalten das Anfrageformular, und die antragstellende Person wird informiert. Wenn die antragstellende Person etwas ändern muss, fordern Sie die Änderungen an: Die Anfrage geht zurück in die Erstgenehmigung und muss sie erneut durchlaufen."
         },
         "success-message": {
-          "en": "The local approval has been started successfully.",
-          "de": "Die lokale Genehmigung wurde erfolgreich gestartet."
+          "en": "The site approval has been started successfully.",
+          "de": "Die Standortgenehmigung wurde erfolgreich gestartet."
         },
         "error-message": {
-          "en": "We couldn't start the local approval. Please try again.",
-          "de": "Die lokale Genehmigung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+          "en": "We couldn't start the site approval. Please try again.",
+          "de": "Die Standortgenehmigung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
         }
       }
     ],
@@ -254,12 +254,12 @@
       {
         "priority": 100,
         "success-message": {
-          "en": "The local approval has been uploaded.",
-          "de": "Die lokale Genehmigung wurde hochgeladen."
+          "en": "The site approval has been uploaded.",
+          "de": "Die Standortgenehmigung wurde hochgeladen."
         },
         "error-message": {
-          "en": "We couldn't upload the local approval. Please try again.",
-          "de": "Die lokale Genehmigung konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut."
+          "en": "We couldn't upload the site approval. Please try again.",
+          "de": "Die Standortgenehmigung konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut."
         }
       }
     ],
@@ -269,8 +269,8 @@
         "project-state": "LOCAL_APPROVAL",
         "project-role": "PROJECT_MANAGER_ADMIN",
         "explanation": {
-          "en": "Start the final phase once the sites have started their local approval. Each site can export its data as soon as its local approval is uploaded.",
-          "de": "Starten Sie die finale Phase, sobald die Standorte ihre lokale Genehmigung begonnen haben. Jeder Standort kann seine Daten exportieren, sobald seine lokale Genehmigung hochgeladen ist."
+          "en": "Start the final phase once the sites have started their site approval. Each site can export its data as soon as its site approval is uploaded.",
+          "de": "Starten Sie die finale Phase, sobald die Standorte ihre Standortgenehmigung begonnen haben. Jeder Standort kann seine Daten exportieren, sobald seine Standortgenehmigung hochgeladen ist."
         },
         "success-message": {
           "en": "The final stage has been started successfully.",
@@ -378,8 +378,8 @@
         "project-state": "REVIEW",
         "organisation-role": "CENTRAL_APPROVAL_COMMITTEE",
         "explanation": {
-          "en": "The CCE-Office is reviewing this data request; you will receive an email when it is ready for the evaluation by the CCE Data Access Committee. You can already request changes from the applicant, or accept the data request for the evaluation yourself.",
-          "de": "Das CCE-Office prüft diese Datenanfrage; Sie erhalten eine E-Mail, sobald sie zur Bewertung durch das CCE Data Access Committee bereit ist. Sie können bereits Änderungen bei der antragstellenden Person anfordern oder die Datenanfrage selbst zur Bewertung akzeptieren."
+          "en": "Please review the new data request. At this stage, you can either request changes from the applicant by clicking \"Request changes\" or accept the request by clicking \"Accept request\".",
+          "de": "Bitte prüfen Sie die neue Datenanfrage. In dieser Phase können Sie entweder mit „Request changes“ Änderungen bei der antragstellenden Person anfordern oder die Anfrage mit „Accept request“ akzeptieren."
         },
         "success-message": {
           "en": "The Data Request was accepted successfully.",
@@ -395,8 +395,8 @@
         "project-state": "REVIEW",
         "project-role": "PROJECT_MANAGER_ADMIN",
         "explanation": {
-          "en": "Please review the application form for this data request. If the applicant has to change something, request the changes: the applicant gets your message. If everything is in order, accept the data request for evaluation by the CCE Data Access Committee. Once the CCE Data Access Committee has given their final approval, you can begin the development or final stage.",
-          "de": "Bitte prüfen Sie das Antragsformular. Wenn die antragstellende Person etwas ändern muss, fordern Sie die Änderungen an: Sie erhält Ihre Nachricht. Wenn alles in Ordnung ist, akzeptieren Sie die Datenanfrage zur Bewertung durch das CCE Data Access Committee. Sobald das CCE Data Access Committee die endgültige Genehmigung erteilt hat, können Sie die Entwicklungs- oder Finalphase starten."
+          "en": "Please review the new data request. At this stage, you can either request changes from the applicant by clicking \"Request changes\" or accept the request by clicking \"Accept request\".",
+          "de": "Bitte prüfen Sie die neue Datenanfrage. In dieser Phase können Sie entweder mit „Request changes“ Änderungen bei der antragstellenden Person anfordern oder die Anfrage mit „Accept request“ akzeptieren."
         },
         "success-message": {
           "en": "The Data Request was accepted successfully.",

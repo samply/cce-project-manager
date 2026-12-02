@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
+  REVIEW), "Central approval", "Site approval" (internally LOCAL_APPROVAL):
+  `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>`; needs a UI with renamable texts
+- Texts of the Status tab (CCE working group, wiki 58 and 60): "General status" (`GLANCE_PANEL_TITLE`), "Current
+  phase" (`PHASE_LABEL`), "Site progress" (`SITES_PANEL_TITLE`), button "Central approval granted"
+  (`START_LOCAL_APPROVAL_BUTTON_TEXT`)
 - Local development: the group `dev-central-committee` gives the central approval committee role
   (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` in `development/development.env`); needs a backend with the committee role
 - Local development: the UI names the committee "CCE Data Access Committee", as the action texts and emails do
@@ -31,6 +37,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   same environment); a server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT` (README
   "Bridgeheads"). Contacts are listed per site
 ### Changed
+- Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of
+  "local approval" / "lokale Genehmigung", "first approval" / "Erstgenehmigung" instead of "review" / "Prüfung"
+  (subject "Back in First Approval"); unchanged: the bridgehead admins' "local approval" for development
+- The card of the central approval says that requesting changes sends the request back to the first approval, which
+  it has to pass again
+- New text of the card of the first approval for the committee and the project managers (Maria Richert, wiki 57)
 - Keycloak groups per site (serveros, to be merged together with this change; the user group is `researcher`, serveros
   `rename-teiler-user-to-researcher`):
   `/projects/cce/sites/<group>/researcher` (bridgehead user, `BK_USER_GROUP_SUFFIX=/researcher`) and
