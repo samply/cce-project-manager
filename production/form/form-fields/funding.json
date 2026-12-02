@@ -18,7 +18,7 @@
   "fields": [
     {
       "label": "funding",
-      "mandatory": false,
+      "mandatory": true,
       "data_type": "STRING",
       "display_name": {
         "en": "Funding",
@@ -31,7 +31,7 @@
     },
     {
       "label": "conflict_declaration",
-      "mandatory": false,
+      "mandatory": true,
       "data_type": "ENUM",
       "multiple": false,
       "properties": ["RADIO_BUTTON", "CSS_ENUM"],
@@ -62,7 +62,7 @@
     },
     {
       "label": "conflict_declaration_text",
-      "mandatory": false,
+      "mandatory": true,
       "data_type": "LONG_STRING",
       "properties": ["CSS_ENUM_VALUE"],
       "display_name": {
