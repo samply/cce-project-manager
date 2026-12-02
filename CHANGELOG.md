@@ -39,6 +39,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   same environment); a server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT` (README
   "Bridgeheads"). Contacts are listed per site
 ### Changed
+- Step "Funding and Conflicts of Interest" (wiki 52): "Funding" and "Conflict of Interest" are mandatory, "Potential
+  conflicts" too when "Potential conflicts disclosed" is chosen
+- Applicant declaration (wiki 63): the second declaration is split in two mandatory checkboxes (data used only for the
+  purposes of the request; agreement to the CCE VDC Data Sharing and Joint Controller Agreement). The link to the
+  agreement follows when it exists
+- Subject of the email about a new request (wiki 65): "New CCE Data Request <code>" instead of "New project <code>
+  Notification"
 - Committee renamed "CCE Central Initial Review Committee" (wiki 56, Maria Richert): UI variable, action messages,
   emails
 - Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of

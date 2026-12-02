@@ -1,7 +1,7 @@
 {
   "templates": {
     "NEW_PROJECT": {
-      "subject": "New project <project-code/> Notification",
+      "subject": "New CCE Data Request <project-code/>",
       "attachment_files": ["FORM"],
       "files": {
         "CREATOR": "creator-new-project.html",
