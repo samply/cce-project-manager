@@ -1,5 +1,14 @@
 #!/bin/sh
 
+# PROD (default) or TEST: test servers set DEPLOYMENT_ENVIRONMENT=TEST and get the test defaults below.
+DEPLOYMENT_ENVIRONMENT="${DEPLOYMENT_ENVIRONMENT:-PROD}"
+case "$DEPLOYMENT_ENVIRONMENT" in
+  PROD|TEST) ;;
+  *) echo "DEPLOYMENT_ENVIRONMENT must be PROD or TEST, not '$DEPLOYMENT_ENVIRONMENT'" >&2; exit 1 ;;
+esac
+# Exported for generate_bridgeheads.sh (bridgeheads per environment).
+export DEPLOYMENT_ENVIRONMENT
+
 # Every default below is applied with setdefault, so any of them can be
 # overridden by setting the variable in the container environment (e.g. compose
 # `environment:`). Previously these were plain `export VAR=...`, which ran after
@@ -7,9 +16,17 @@
 #
 # A variable that is set but empty counts as unset and takes the default, since
 # compose renders an undefined interpolation as an empty string.
+#
+# Usage: setdefault <variable> <production default> [<test default>]
+# Without a test default, test servers get the production default.
 setdefault() {
   eval "[ -n \"\${$1:-}\" ]" && return 0
-  eval "export $1=\"\$2\""
+  if [ "$DEPLOYMENT_ENVIRONMENT" = "TEST" ] && [ $# -ge 3 ]; then
+    setdefault_value="$3"
+  else
+    setdefault_value="$2"
+  fi
+  eval "export $1=\"\$setdefault_value\""
 }
 
 # Export environment variables with base64-encoded content
@@ -46,15 +63,19 @@ setdefault PROJECT_ID_TEMPLATE "REQ-{{YEAR}}-{{SEQUENCE:4}}"
 setdefault EXPORTER_QUERY_LABEL_TEMPLATE "[{{PROJECT_CODE}}] {{QUERY_LABEL}}"
 
 # export BEAM_API_KEY="App1Secret" #################################### <= Please configure me
-# export BEAM_PROJECT_MANAGER_ID="project-manager.proxy.broker.ccp-it.dktk.dkfz.de" #################################### <= Please configure me
+# BEAM_PROJECT_MANAGER_ID (<app>.<proxy>.<broker>) and BROKER_ID: set by the server (serveros compose), not here.
 # export BEAM_URL="http://beam-proxy:8081" #################################### <= Please configure me
 
-setdefault BK_ADMIN_GROUP_PREFIX "CCE_"
-setdefault BK_ADMIN_GROUP_SUFFIX "_Verwalter"
-setdefault BK_USER_GROUP_PREFIX "CCE_"
-setdefault BK_USER_GROUP_SUFFIX ""
+# Groups are Keycloak (VerbIS realm) paths as Keycloak shows them; the backend ignores the leading slash.
+# Bridgehead users: /projects/cce/sites/<group>/researcher, admins:
+# /projects/cce/sites/<group>/bridgehead-admin (<group>: BRIDGEHEADS_CONFIG_<ID>_GROUP, default the bridgehead id).
+setdefault BK_ADMIN_GROUP_PREFIX "/projects/cce/sites/"
+setdefault BK_ADMIN_GROUP_SUFFIX "/bridgehead-admin"
+setdefault BK_USER_GROUP_PREFIX "/projects/cce/sites/"
+setdefault BK_USER_GROUP_SUFFIX "/researcher"
 # Comma-separated groups allowed to create requests without bridgehead membership.
-setdefault RESEARCHER_GROUPS "/projects/cce/vdc"
+# Everyone who can use the Explorer (same rule as the Keycloak app cce-project-manager).
+setdefault RESEARCHER_GROUPS "/apps/cce-federated-explorer"
 
 setdefault CHECK_EXPIRED_ACTIVE_PROJECTS_CRON_EXPRESSION "30 * * * * *"
 
@@ -84,7 +105,10 @@ setdefault JWT_GROUPS_CLAIM "groups"
 # export OIDC_CLIENT_SECRET="XXXX" #################################### <= Please configure me
 # export OIDC_URL="XXX" #################################### <= Please configure me
 
-setdefault PM_ADMIN_GROUPS "cce-requester-admin"
+# Keycloak group path (see the site groups above).
+setdefault PM_ADMIN_GROUPS "/projects/cce/project-manager-admin"
+# Central approval committee (shown to the users as FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME).
+setdefault CENTRAL_APPROVAL_COMMITTEE_GROUPS "/projects/cce/central-committee"
 setdefault PROJECT_DOCUMENTS_DIRECTORY "/app/documents"
 
 setdefault PROJECT_MANAGER_EMAIL_FROM "noreply-verbis@dkfz-heidelberg.de"

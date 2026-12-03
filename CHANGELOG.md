@@ -6,6 +6,108 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+### Added
+- Colour of the missing-fields notice in the draft's Summary step: `yellow` (preferred by CCE):
+  `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR`; needs a UI with this variable
+- Phase steps beside the Status tab for the project manager admin and the applicant (CCE working group, wiki 59): `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES`;
+  needs a UI with this variable
+- Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
+  REVIEW), "Central approval", "Site approval" (internally LOCAL_APPROVAL):
+  `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>`; needs a UI with renamable texts
+- Texts of the Status tab (CCE working group, wiki 58 and 60): "General status" (`GLANCE_PANEL_TITLE`), "Current
+  phase" (`PHASE_LABEL`), "Site progress" (`SITES_PANEL_TITLE`), button "Central approval granted"
+  (`START_LOCAL_APPROVAL_BUTTON_TEXT`)
+- Local development: the group `dev-central-committee` gives the central approval committee role
+  (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` in `development/development.env`); needs a backend with the committee role
+- Local development: the UI names the committee "CCE Central Initial Review Committee", as the action texts and emails do
+  (`FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME`; needs a UI with the committee role)
+- Messages of the new action "Request changes" (`REQUEST_CHANGES_IN_APPROVAL` in `production/action-messages.json`);
+  `BACK_TO_REVIEW` removed with the action it belonged to
+- Central approval committee on the servers: `CENTRAL_APPROVAL_COMMITTEE_GROUPS=/projects/cce/central-committee`
+  (Keycloak group, serveros) and `FRONTEND_VARIABLES_CENTRAL_APPROVAL_COMMITTEE_NAME="CCE Central Initial Review Committee"`;
+  its own explanations in review (the CCE-Office reviews first) and in the central approval (evaluate: request changes
+  or start the local approval). Needs a backend and UI with the committee role
+  An archived data request has its own explanation for the committee (it can reopen it for its evaluation)
+- Emails to the CCE Central Initial Review Committee: "request accepted" (`NEW_PROJECT_ACCEPTED`: awaits its evaluation, with the
+  request details) and "back in review" (`PROJECT_BACK_TO_REVIEW`, also to the CCE-Office; one file for both roles, so
+  that someone in both gets it once)
+- Hot reload for local development (`development/development.env`, `SPRING_DEVTOOLS_*`): changes in
+  `production/` restart the backend started from the IDE; needs a backend with `spring-boot-devtools`
+- Release workflow: when a new version section of `CHANGELOG.md` reaches `main`, the tag `vX.Y.Z`, the GitHub
+  release (notes = that section) and the version images are created automatically
+- `DEPLOYMENT_ENVIRONMENT` (`PROD` by default, `TEST` on test servers; any other value stops the start):
+  `setdefault <variable> <production default> [<test default>]` gives test servers their own defaults
+- Bridgeheads per server: `production/generate_bridgeheads.sh` lists one line per site,
+  `site|human-readable|production bridgehead|test bridgehead` (one line per bridgehead when a site has two in the
+  same environment); a server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT` (README
+  "Bridgeheads"). Contacts are listed per site
+### Changed
+- Step "Funding and Conflicts of Interest" (wiki 52): "Funding" and "Conflict of Interest" are mandatory, "Potential
+  conflicts" too when "Potential conflicts disclosed" is chosen
+- Applicant declaration (wiki 63): the second declaration is split in two mandatory checkboxes (data used only for the
+  purposes of the request; agreement to the CCE VDC Data Sharing and Joint Controller Agreement). The link to the
+  agreement follows when it exists
+- Subject of the email about a new request (wiki 65): "New CCE Data Request <code>" instead of "New project <code>
+  Notification"
+- Committee renamed "CCE Central Initial Review Committee" (wiki 56, Maria Richert): UI variable, action messages,
+  emails
+- Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of
+  "local approval" / "lokale Genehmigung", "first approval" / "Erstgenehmigung" instead of "review" / "Prüfung"
+  (subject "Back in First Approval"); unchanged: the bridgehead admins' "local approval" for development
+- The card of the central approval says that requesting changes sends the request back to the first approval, which
+  it has to pass again
+- New text of the card of the first approval for the committee and the project managers (Maria Richert, wiki 57)
+- Keycloak groups per site (serveros, to be merged together with this change; the user group is `researcher`, serveros
+  `rename-teiler-user-to-researcher`):
+  `/projects/cce/sites/<group>/researcher` (bridgehead user, `BK_USER_GROUP_SUFFIX=/researcher`) and
+  `/projects/cce/sites/<group>/bridgehead-admin` (bridgehead admin) instead of `/projects/cce/bridgeheads/<group>/user`
+  and `/admin`, so that a site can also have groups that are not about a bridgehead. The group of a site is its
+  production id (`dkfz-master`, `gustave-roussy`, `karolinska`, `nki`, `vhio`, `cruk-cc`), shared with its test
+  bridgehead
+- Bridgeheads follow the new CCE site IDs (cce-explorer PR #50): production (`broker.cce.dkfz.de`) dkfz-master,
+  gustave-roussy, karolinska, nki, vhio, cruk-cc; test (`test-no-real-data.broker.samply.de`) cce-master, cce-gr,
+  cce-ki, cce-nki, cce-vhio, cce-cruk-cc-dev. cce-dkfz, cce-dkfz-nct and cce-cruk-cc are removed.
+  request.cce.dkfz.de needs `DEPLOYMENT_ENVIRONMENT=TEST` (serveros) until the sites move to the production broker
+- Local development: the email texts in base64 (`EMAIL_CONTEXT_B64*`: signature, support contacts, request link)
+  are those of `production/email/templates/` again (they still named the CCP team), with a comment to keep them
+  in step
+- The applicant's "back in review" email shows the requested changes (the message of "Request changes") instead of
+  "the CCE-Office will contact you"
+- Keycloak groups of the bridgeheads (VerbIS realm, serveros `bridgehead-groups-dktk-cce`):
+  `/projects/cce/bridgeheads/<group>/user` (bridgehead user, `BK_USER_GROUP_SUFFIX=/user`) and
+  `/projects/cce/bridgeheads/<group>/admin` (bridgehead admin), instead of `/projects/cce/sites/<group>` and
+  `/projects/cce/sites/<group>/admin`. Needs a backend that gives the admin role to an admin group not matching the user
+  pattern (project-manager CHANGELOG, Fixed "Bridgehead admin groups ...").
+  No dev groups: the test bridgehead cce-cruk-cc-dev uses the group of cce-cruk-cc
+- Bridgeheads follow the Explorer (project-manager-ops `bridgeheads/cce.md`): cce-dkfz, cce-dkfz-nct and
+  cce-cruk-cc-dev only on test servers (the Explorer does not query them), cce-cruk-cc only in production; production request.cce.dkfz.de runs
+  `DEPLOYMENT_ENVIRONMENT=TEST` while the sites test it. Names of the Explorer: Cancer Research UK Cambridge Center
+  (cce-cruk-cc-dev), Cancer Research UK Cambridge Center (Prod) (cce-cruk-cc)
+- Feasibility table page size: 6 sites in production, 8 on test servers (`FRONTEND_VARIABLES_FEASIBILITY_PAGE_SIZE`)
+- Contacts are exported only for the bridgeheads the server offers
+- Explanation of "Accept request" in review: request changes in the project manager instead of contacting the
+  applicant directly; the German texts translate the English again (also the one for an archived request)
+- German action texts (`production/action-messages.json`) translate the English again: many explanations were
+  shortened or shared one text for different situations (script download, site authorization, final phase,
+  finishing, assigning users, results URL)
+- Project manager admins and bridgehead admins come from the VerbIS Keycloak groups
+  `/projects/cce/project-manager-admin` and `/projects/cce/sites/<bridgehead id>/admin` (`PM_ADMIN_GROUPS`,
+  `BK_*_GROUP_*`); the old groups `cce-requester-admin` and `CCE_<site>[_Verwalter]` did not exist in Keycloak
+- Researchers: everyone with the Explorer app `/apps/cce-federated-explorer` (`RESEARCHER_GROUPS`, was
+  `/projects/cce/vdc`), also when the Explorer was granted by hand
+- Groups are written as Keycloak shows them, with the leading slash: needs a backend that ignores it in every group
+  setting (project-manager after 1.0.0, CHANGELOG "Group settings ... with or without the leading slash"); the next
+  release of this configuration must build on such a backend release, not on 1.0.0
+### Configuration
+- Backend 1.1.0 (`backend-release` in the `Dockerfile`); needs project-manager-ui 1.1.0. The CCE servers run
+  `develop` (serveros), so this release changes nothing on them
+- Group defaults are Keycloak (VerbIS realm) paths: site researchers `/projects/cce/sites/<site>/researcher`, site
+  admins `/projects/cce/sites/<site>/bridgehead-admin`, project manager admins `/projects/cce/project-manager-admin`,
+  central committee `/projects/cce/central-committee`, researchers `/apps/cce-federated-explorer`. The group entries
+  above describe the steps on the way; these are the values of this release
+- Every server must set `BROKER_ID`; test servers set `DEPLOYMENT_ENVIRONMENT=TEST`
+
 ## [1.0.1] - 2026-11-21
 ### Security
 - Backend `samply/project-manager:1.0.1`: the same backend, rebuilt on the patched JDK 25.0.5.1+2 (Java4Shell,
