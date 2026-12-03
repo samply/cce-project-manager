@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-03
 ### Added
 - Colour of the missing-fields notice in the draft's Summary step: `yellow` (preferred by CCE):
   `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR`; needs a UI with this variable
@@ -97,6 +99,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Groups are written as Keycloak shows them, with the leading slash: needs a backend that ignores it in every group
   setting (project-manager after 1.0.0, CHANGELOG "Group settings ... with or without the leading slash"); the next
   release of this configuration must build on such a backend release, not on 1.0.0
+### Configuration
+- Backend 1.1.0 (`backend-release` in the `Dockerfile`); needs project-manager-ui 1.1.0. The CCE servers run
+  `develop` (serveros), so this release changes nothing on them
+- Group defaults are Keycloak (VerbIS realm) paths: site researchers `/projects/cce/sites/<site>/researcher`, site
+  admins `/projects/cce/sites/<site>/bridgehead-admin`, project manager admins `/projects/cce/project-manager-admin`,
+  central committee `/projects/cce/central-committee`, researchers `/apps/cce-federated-explorer`. The group entries
+  above describe the steps on the way; these are the values of this release
+- Every server must set `BROKER_ID`; test servers set `DEPLOYMENT_ENVIRONMENT=TEST`
 
 ## [1.0.1] - 2026-11-21
 ### Security
