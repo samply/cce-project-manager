@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Added
+- Documents tab (CCE working group, wiki 70; ops plan P72): the card for further documents is called "Additional
+  documents" (`FRONTEND_VARIABLES_OTHER_DOCUMENTS_PANEL_TITLE`); needs a UI with this variable
 
 ## [1.1.0] - 2026-12-03
 ### Added
