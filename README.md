@@ -313,7 +313,7 @@ This instance uses `compact`.
 | `FRONTEND_VARIABLES_SITES_PANEL_TITLE` | Title of the card with the progress of the sites; default "Status" |
 | `FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT` | Button that ends the central approval and starts the site approval; default "Start " + the name of that phase |
 | `FRONTEND_VARIABLES_OTHER_DOCUMENTS_PANEL_TITLE` | Title of the card for further documents in the Documents tab, also the label of its list; here "Additional documents"; default "Documents" |
-| `FRONTEND_VARIABLES_REQUEST_PDF_PANEL_TITLE` | Title of the card with the generated PDF of the request in the Documents tab; default "Request PDF" |
+| `FRONTEND_VARIABLES_REQUEST_PDF_PANEL_TITLE` | Title of the card with the generated PDF of the request in the Documents tab; here and by default "Request PDF" |
 | `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES` | Comma-separated project roles that see the phase steps beside the Status tab (e.g. `PROJECT_MANAGER_ADMIN,CREATOR`); default (absent or no valid role) `PROJECT_MANAGER_ADMIN` |
 
 | Value | Value columns (header included) |

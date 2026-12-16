@@ -40,7 +40,9 @@ setdefault FRONTEND_VARIABLES_GLANCE_PANEL_TITLE "General status"
 setdefault FRONTEND_VARIABLES_PHASE_LABEL "Current phase"
 setdefault FRONTEND_VARIABLES_SITES_PANEL_TITLE "Site progress"
 setdefault FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT "Central approval granted"
-# Documents tab: the card for any further document (not the ethics vote, script, publication or report)
+# Documents tab: the card with the PDF of the request, and the card for any further document (not the ethics vote,
+# script, publication or report)
+setdefault FRONTEND_VARIABLES_REQUEST_PDF_PANEL_TITLE "Request PDF"
 setdefault FRONTEND_VARIABLES_OTHER_DOCUMENTS_PANEL_TITLE "Additional documents"
 setdefault FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES "PROJECT_MANAGER_ADMIN,CREATOR"
 setdefault FRONTEND_VARIABLES_CREATE_REQUEST_ORGANISATION_ROLES "PROJECT_MANAGER_ADMIN"
